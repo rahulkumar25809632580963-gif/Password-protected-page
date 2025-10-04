@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Password Protected Page</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="content">
+    <h1>Welcome to the protected page!</h1>
+    <p>This content is password-protected. Enter the password in the URL.</p>
+    
+    <div id="protected-content" class="hidden">
+      <h2>Congratulations! You've unlocked the secret content.</h2>
+      <p>Here’s the hidden content that only shows after correct password.</p>
+    </div>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
+body {
+  font-family: Arial, sans-serif;
+  background-color: #f4f4f9;
+  color: #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+#content {
+  text-align: center;
+  padding: 20px;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.hidden {
+  display: none;
+}
+
+button {
+  padding: 10px 20px;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #218838;
+}
+document.addEventListener("DOMContentLoaded", function() {
+  // Hardcoded password to check against URL
+  const correctPassword = "AVzal8P_1686";
+
+  // Get the query parameter 'password' from the URL
+  const urlParams = new URLSearchParams(window.location.search);
+  const password = urlParams.get('password');
+
+  // Check if the password is correct
+  if (password === correctPassword) {
+    // Show protected content if password is correct
+    document.getElementById("protected-content").classList.remove("hidden");
+  } else {
+    // Otherwise, show a message or keep the page locked
+    document.getElementById("content").innerHTML = "<h1>Incorrect Password</h1><p>Please check the URL and try again.</p>";
+  }
+});
